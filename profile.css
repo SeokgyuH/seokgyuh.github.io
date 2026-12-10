@@ -256,3 +256,58 @@ a{color:inherit;text-underline-offset:.2em} a:hover{color:#d5eef3} :focus-visibl
  .immune-sequence figure {width:min(100%,18rem)}
  .vascular-drug-panels .project-figure {max-width:23rem}
 }
+
+/* The project index uses complete microscopy fields in matching frames. */
+#research .gallery-sheet {
+  width: min(100%, 68rem);
+  padding: 2.75rem clamp(1.25rem, 3.4vw, 2.75rem) 2.5rem;
+}
+#research .gallery-sheet h2 { margin: 0 0 1.6rem; }
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8rem 1.35rem;
+}
+.gallery-card { min-width: 0; }
+.gallery-project { display: block; color: inherit; text-decoration: none; }
+.gallery-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #080a0d;
+  border-radius: .3rem;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 12%);
+}
+.gallery-frame img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+#research .gallery-card h3 {
+  margin: .65rem 0 .2rem;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+#research .gallery-card p { margin: 0; color: #d1d8df; font-size: .96rem; line-height: 1.4; }
+.gallery-project:hover h3, .gallery-project:focus-visible h3 {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.gallery-project:focus-visible, .gallery-comparison:focus-visible {
+  outline: 2px solid #cbdce9;
+  outline-offset: 3px;
+}
+.gallery-comparison.zoom-figure {
+  display: inline-block;
+  width: auto;
+  margin-top: .3rem;
+  font: inherit;
+  font-size: .9rem;
+  color: #e4eef5;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.gallery-comparison img { display: none; }
+@media (max-width: 850px) { .project-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) {
+  #research .gallery-sheet { padding: 2.8rem 1.15rem 1.75rem; }
+  .project-gallery { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+}
